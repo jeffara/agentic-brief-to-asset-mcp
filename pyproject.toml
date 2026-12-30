@@ -1,13 +1,21 @@
 [project]
 name = "agentic-brief-to-asset-mcp"
-version = "0.1.0"
-description = "Reference multi-agent workflow using OpenAI Structured Outputs, MCP tool contracts, automated compliance scoring, and HITL approval."
+version = "0.2.0"
+description = "Brief-to-copy workflow: OpenAI Structured Outputs generator and judge, brand rules behind an MCP server, bounded self-correction, human approval payload."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
-    "openai>=1.60.0",
-    "pydantic>=2.7.0",
+    "openai>=3.77,<4",
+    "mcp>=2.4,<3",
+    "pydantic>=2.12",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0.0"]
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
